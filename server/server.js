@@ -2,9 +2,9 @@ const express = require("express")
 const cors = require("cors")
 require("dotenv").config()
 
-// const authRoutes = require("./routes/auth")
-// const linkRoutes = require("./routes/links")
-// const redirectRoute = require("./routes/redirect")
+const authRoutes = require("./routes/auth")
+const linkRoutes = require("./routes/links")
+const redirectRoute = require("./routes/redirect")
 
 const app = express()
 const PORT = process.env.PORT || 5000;
@@ -16,11 +16,11 @@ app.use(cors({
 app.use(express.json())
 
 // API Routes
-// app.use("/api/auth", authRoutes)
-// app.use("/api/links", linkRoutes)
+app.use("/api/auth", authRoutes)
+app.use("/api/links", linkRoutes)
 
 // Redirect route (must be after API routes)
-// app.use("/", redirectRoute)
+app.use("/", redirectRoute)
 
 // Error Handling
 app.use((err, req, res, next) => {
